@@ -1,6 +1,6 @@
 # PTSD data inventory, initial audit and evaluation
 
-Draft v0.2 — preliminary feasibility results, not clinical validation.
+Draft v0.3 — preliminary feasibility results, not clinical validation.
 
 ## Dataset inventory
 
@@ -35,7 +35,11 @@ Regression CSV: stratified group 5-fold CV (same exact predictor profiles kept t
 Fig3B: 5-fold stratified CV repeated 5 times, seed 42; class-balanced logistic regression with within-fold median imputation plus missingness indicators and scaling; baseline and paired changes. All 478 rows: steps ROC-AUC 0.543/AP 0.215; self-report 0.556/0.257; combined 0.560/0.260; prevalence 0.174. Complete-case subset combined 0.649/0.369 (158 records) is a selected subset, not directly comparable. No external validation, tuning or clinical use; no reproducible script committed yet.
 
 ## Target and go/no-go
-Primary planned outcome: independently assessed PTSD symptom worsening across next seven days in the same person, using a prespecified validated measure with matching assessment cadence. A questionnaire-positive label obtained later after trauma is not a longitudinal relapse event. PerMed alone cannot validate personalized ongoing monitoring or acute event detection.
+The target population consists exclusively of adults with an established PTSD diagnosis. Verify diagnosis and eligibility before treating a dataset as evidence for the primary question. The PerMed results above are exploratory. They cannot validate ongoing monitoring, functional decline or acute distress detection in the target population.
+
+Evaluate worsening PTSD symptoms and declining everyday functioning separately. Each needs repeated, dated, independent assessments in the same individuals. Prespecify the measures and meaningful change criteria with clinical input. Do not use a feature such as step count as its own independent outcome.
+
+For detection, use only information available by the assessment time. For forecasting, the outcome must be measured strictly after the prediction cutoff. No prediction window has been selected. Identify feasible intervals from assessment timing and intended use, compare them on development data at similar false-alert rates, then lock the evaluation protocol before testing. If future assessments are unavailable, leave forecasting unevaluated.
 
 Acute task: timestamped reported panic/distress episodes, compare pre/event windows versus non-event windows; define detection vs prediction explicitly. Unlabeled windows are not automatically negatives. For a joint model, require both event history and repeated PTSD outcomes, linked within each person; otherwise report separate tasks and an explicitly synthetic integration demo.
 

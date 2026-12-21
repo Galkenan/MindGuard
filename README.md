@@ -1,36 +1,63 @@
 # MindGuard AI
 
-**Personalized PTSD monitoring, early warning and in-the-moment support**
+### Personalized PTSD Monitoring, Early Detection and Patient Support System
 
-Data Science Final Project | Phase 1: Research and design | Draft v0.2 — December 2026
+## 1. Project Definition
 
-## Problem and goal
+MindGuard AI aims to develop an AI-powered system for continuous monitoring and personalized support for adults diagnosed with post-traumatic stress disorder (PTSD).
 
-MindGuard is designed around adults diagnosed with post-traumatic stress disorder (PTSD) who receive outpatient psychiatric or psychological follow-up. Between appointments, shifts in sleep, everyday functioning, avoidance, distress and treatment engagement may be difficult to notice or communicate. The project investigates whether consented smartphone/wearable measurements, voluntary reports and personal baselines can help identify changes earlier and support the patient and treating team.
+The system will combine physiological data, behavioral patterns and self-reports to learn each patient's daily routine. It will look for changes that may indicate psychological distress, a decline in daily functioning or an acute episode.
 
-## Primary research question
+MindGuard AI will offer patients personalized support in real time and give their treating psychiatrist an ongoing view of how they are doing between appointments.
 
-**Among adults with PTSD, does combining deviations from an individual's usual behavioral and physiological patterns with self-reported symptoms and the frequency/duration of acute distress events improve prediction of independently measured PTSD symptom worsening over the following seven days, compared with population-level and single-modality baselines, at a comparable false-alert burden?**
+## 2. The Problem
 
-This is a prospective research question, not a demonstrated capability. The primary outcome requires repeated, dated PTSD symptom assessments in the same participants. If suitable linked longitudinal data cannot be obtained, the empirical project will narrow to the two separately testable tasks below, not fabricate a joint outcome.
+- Psychiatrists often have to rely on what they can observe and discuss during appointments.
+- A patient's mental health may deteriorate between visits.
+- Patients may find it difficult to recognize gradual changes in their own condition.
+- During a panic attack, a patient may struggle to decide what to do or ask for help.
+- Behavioral patterns and physiological responses vary from person to person.
+- It can be difficult to track daily functioning and adherence to a treatment plan over time.
 
-- **Long-term monitoring:** test whether personal baseline deviations and multimodal features improve detection/forecasting of symptom change compared with general rules.
-- **Acute event detection:** test whether short-window physiological and movement features identify self-reported acute panic/distress events while distinguishing ordinary activity, artifacts and insufficient data.
-- **Integration hypothesis:** evaluate incremental value of confirmed acute-event history for later symptom worsening only if both types of labels are available in the same cohort.
+## 3. Core Features
 
-## Product vision
-
-| Module | Purpose |
+| Feature | Purpose |
 |---|---|
-| Long-Term Monitoring | Detect unusual trends in sleep, mobility, activity, mood and functioning |
-| Acute Distress / Panic Detection | Identify possible hyperarousal or panic-like events; ask the patient for confirmation, never diagnose from a sensor alone |
-| Personalized AI | Learn each patient's reference patterns; explain observable deviations and abstain when data are insufficient |
-| Patient Companion | Medication reminders, check-ins, accessible summaries, a personalized coping plan and on-demand support |
-| Support Network | Patient-selected trusted contacts, one-tap call/message options and a simulated clinician review workflow |
-| Local Recovery Explorer | Discover optional nearby peer groups, rehabilitation services, supervised activities and workshops (e.g., pottery, surfing, art, gentle activity) matched to preferences and clinician guidance |
-| Psychiatrist Dashboard | Review trends, symptom reports, confirmed events, medication confirmations, coverage and explained alerts |
+| **Long-Term Monitoring** | Identify possible deterioration in mental health and daily functioning over time. |
+| **Acute Distress Detection** | Recognize signs of possible panic attacks, hyperarousal and acute distress, then invite the patient to check in. |
+| **Personalized AI** | Learn each patient's usual patterns and identify changes relative to their own baseline. |
+| **Functional Monitoring** | Track sleep and physical activity alongside self-reported social withdrawal and avoidance. |
+| **Medication Management** | Provide medication reminders and let patients report whether they took their medication. |
+| **AI Patient Companion** | Offer personalized guidance, supportive conversation and practical coping tools. |
+| **Support Network** | Help patients contact someone they trust during a moment of distress. |
+| **Recovery & Wellness** | Suggest nearby activities, workshops and support groups based on the patient's preferences. |
+| **Psychiatrist Dashboard** | Show trends, alerts, reported events and summaries that explain which observations prompted each alert. |
 
-The companion aims to offer a timely cue, similar in spirit to an assistive companion, not to replace a service animal or human support. It can suggest previously agreed coping steps, offer a bounded supportive conversation, and let the patient choose to contact someone. Acute distress never requires a model alert to access support. Activities are optional wellbeing/community resources, not prescribed PTSD treatment or proof of benefit.
+## 4. Project Vision
+
+The inspiration for MindGuard AI comes from the role of a service dog in recognizing signs of distress and offering timely support. Our vision is a **personal digital companion** that learns the patient's routine, notices possible signs of distress and proactively offers help while leaving the patient in control.
+
+For example, if the system detects an unusual change in heart rate, it could ask how the patient feels and offer several choices.
+
+- Talk with the AI companion.
+- Try a grounding or calming exercise.
+- Follow steps agreed in advance as part of the patient's personal treatment plan.
+- Call a trusted friend or family member.
+- Request a conversation with the care team.
+
+Patients can also open their support plan at any time, even when no alert appears. A patient can dismiss a prompt or stop an exercise. The system will only initiate contact when the patient chooses to do so.
+
+In everyday life, the companion could suggest pottery workshops, surfing, art classes, exercise or support groups that match the patient's interests and preferred area.
+
+MindGuard AI is designed to complement professional care while protecting patient autonomy and privacy. Patients decide what information to share with their treating psychiatrist.
+
+## Working research question
+
+**Among adults diagnosed with PTSD, can a personalized model that combines physiological data, behavioral patterns and self-reports detect and predict worsening PTSD symptoms and declines in daily functioning more accurately than population-based models at a comparable false-alert rate?**
+
+The study would evaluate detection of an ongoing change separately from forecasting a future change. The forecast window remains open. Candidate windows depend on the timing of independent assessments and the needs of the care team. [Project definition](docs/01-project-definition.md) describes the hypotheses and [evaluation plan](docs/08-data-and-evaluation.md) describes the required evidence.
+
+## Proposed workflow
 
 ```mermaid
 flowchart TD
@@ -40,8 +67,11 @@ flowchart TD
   D --> L[Personal baseline and longitudinal model]
   W --> E[Acute event model]
   E --> F[Ask patient to confirm or dismiss]
-  F --> L
-  F --> S[Patient coping plan and optional support contact]
+  F -->|Confirmed events only| L
+  F -->|Support requested| S[Personal coping plan]
+  U[Patient opens support directly] --> S
+  S -->|Patient chooses| T[Trusted contact]
+  S -->|Explicit request| R
   L --> R[Explained review item]
   R --> C[Clinician dashboard]
   S --> P[Patient companion]
@@ -49,13 +79,13 @@ flowchart TD
   H --> P
 ```
 
-## Phase 1 feasibility results
+## Exploratory data audit
 
 We inspected four files from the Israeli PerMed research archive (Zenodo record 15298806). The regression CSV has 2,336 rows (535 questionnaire-positive); Fig3B contains 478 participant-level before/after records (83 questionnaire-positive) with 158 complete across four paired measures. Fig3A has 252,612 dated stress observations but no participant identifier. Preliminary held-out ROC-AUC is about 0.665 for survey/demographic regression and 0.560 for the combined before/after model on all 478 records. These exploratory results concern later questionnaire status, not clinical relapse or real-time panic detection. See [data audit](docs/08-data-and-evaluation.md).
 
 ## MVP and boundaries
 
-The academic MVP includes a reproducible offline analysis, synthetic patient and clinician workflows, a demonstrable long-term monitor, an acute-event research pipeline conditional on data, curated coping-plan UI, mock contact and clinician notifications, and a fictional/curated local activity catalog. Real device access, conversational AI, verified live resources and any real clinical pilot are separate gated milestones. No clinical deployment, automatic medication decisions, diagnosis, suicide prediction, unattended emergency dispatch or guaranteed real-time coverage.
+The planned academic MVP includes a reproducible offline analysis, synthetic patient and clinician workflows, a demonstrable long-term monitor, an acute-event research pipeline conditional on data, curated coping-plan UI, mock contact and clinician notifications, and a fictional/curated local activity catalog. Real device access, conversational AI, verified live resources and any real clinical pilot are separate gated milestones. No clinical deployment, automatic medication decisions, diagnosis, suicide prediction, unattended emergency dispatch or guaranteed real-time coverage.
 
 ## Documentation
 
