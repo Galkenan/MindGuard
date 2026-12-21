@@ -1,9 +1,9 @@
 # Privacy, safety and governance
 
-Draft v0.1. Applies to the academic demo; future clinical operation needs independent ethics, clinical, legal and security assessment. This is not a regulatory compliance certification.
+Draft v0.2. Applies to the academic demo; future clinical operation needs independent ethics, clinical, legal and security assessment. This is not a regulatory compliance certification.
 
 ## Data minimization and autonomy
-Collect only needed daily aggregates and voluntary responses; no continuous raw GPS, contact lists, texts, microphone or identifiable patient record in MVP. Make sensor consent granular, revocable and understandable. Display what is collected, last sync and who can review it. A missing sensor reading is not evidence of isolation or distress.
+Collect only needed daily and short-window aggregates and voluntary responses; no continuous raw GPS, contact lists, texts, microphone or identifiable patient record in MVP. Make sensor consent granular, revocable and understandable. Display what is collected, last sync and who can review it. A missing sensor reading is not evidence of isolation or distress.
 
 ## Threats and controls
 | Threat | Planned control |
@@ -25,3 +25,9 @@ Use synthetic fixtures for all UI tests. For permitted research data document st
 
 ## Pre-pilot gates
 Approved study protocol, consent and withdrawal process, institution review, dataset agreement, clinician response and staffing workflow, security testing, accessibility and model validation. No real clinical pilot or treatment decisions without these gates.
+
+## Acute and companion safeguards
+A cue is a possible physiological/behavioral anomaly, not proof of panic, hyperarousal or medical stability. A patient may ignore/dismiss, report independently, access an offline coping plan or choose contact. Severe, unfamiliar or concerning physical symptoms require appropriate medical assessment rather than being automatically attributed to panic. No automatic reassurance or emergency triage by the model. Clearly distinguish user-initiated external contact from simulated messages; future real notifications require explicit recipient/channel consent, delivery status and staffed protocols. The assistant is supportive, not a therapist; use clinician-reviewed content first, no medication changes, diagnosis, trauma processing or dependency encouragement. Never imply 24/7 human availability. No suicide classifier or guaranteed prevention.
+
+## Local resources and consent
+Use manually selected city/region or separately authorized coarse location. Never share GPS, diagnosis or contact details with listing providers. Show provider, source, date last verified, activity vs licensed care, eligibility, accessibility and cost where known. No fabricated listing or accreditation claim. No recommendation of a treatment decision from model score; optional activities are not substitutes for professional care. Provide a way to correct stale entries and decline location or recommendations without losing core support. No referral commission or sale of sensitive data.

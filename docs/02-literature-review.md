@@ -1,36 +1,23 @@
-# Literature review — initial evidence map
+# Literature review — PTSD and digital phenotyping
 
-Draft v0.1, 21 December 2026. This is a focused narrative review, not a systematic review. References below are traceable to source pages; full-text extraction and a documented search log are next steps.
+Draft v0.2, focused narrative evidence map, not a systematic review.
 
-## 1. Digital phenotyping
-Onnela and Rauch (2016) describe the research opportunity to characterize daily behavior using smartphones [1]. The key design insight is longitudinal observation in the person's own environment. Passive measurements are behavioral proxies; they do not uniquely identify a psychiatric state.
+## PTSD-specific longitudinal sensing
+- [Yamin et al., PLOS Mental Health (2025)](https://doi.org/10.1371/journal.pmen.0000195): Israeli PerMed prospective study used Garmin wearables and daily self-report, with subsequent PCL-5 survey. Open [analysis archive](https://zenodo.org/records/15298806). Changes in self-reported mood, stress and sleep quality differed between groups; questionnaire outcomes are not clinician-confirmed diagnoses. Our audit found limited participant linkage and before/after aggregates.
+- [The relation between passively collected data and PTSD: systematic review and meta-analysis (2025)](https://doi.org/10.1038/s41746-025-01825-6): 17 studies, 1,847 participants; most evaluated sensor associations were not robustly significant. Motivates cautious, externally validated modeling.
+- [MAVERICK, recruitment and data availability (2025)](https://doi.org/10.1371/journal.pone.0332239) and [short-term symptom detection (2026)](https://doi.org/10.1192/bjo.2026.12055): wearable and repeated survey study of 74 veterans with elevated PTSD symptoms and problematic cannabis use. Analysis code is public; patient data are available only upon reasonable request. Demonstrates prior work similar to the proposed modeling task; novelty must be measured, not claimed.
+- [Reeves & Fisher (2020)](https://doi.org/10.1002/jts.22491): individual symptom networks and repeated self-report; [openESM data](https://openesmdata.org/datasets/0034_reeves/), 20 participants with PTSD, no sensing.
+- [Berebbi et al. (2026)](https://doi.org/10.1080/20008066.2026.2694155): 377 Israeli participants, symptom severity and functional/contextual factors; [open data](https://data.mendeley.com/datasets/d2zyvd3yj2/1), cross-sectional rather than continuous sensing.
 
-StudentLife [2] monitored 48 college students across a ten-week academic period. It illustrates practical measurement of mobility, activity and self-report, but the student population does not establish performance among psychiatric patients.
+## Acute event detection
+- [Posttraumatic stress disorder hyperarousal event detection using smartwatch physiological and activity data (2022)](https://doi.org/10.1371/journal.pone.0267749): 99 veterans, wearable heart rate and acceleration plus self-reported timed events; restricted data. Relevant comparator for event classification.
+- [Digital phenotyping dataset for impending panic symptoms (2024)](https://doi.org/10.1038/s41597-024-04147-6): [open archive](https://zenodo.org/records/14190139) contains wearable lifelogs and reported event start/duration/intensity across psychiatric diagnoses. Audit sampling resolution, participant linkage and diagnosis-specific strata before training; not a PTSD-only validation cohort.
+- [Expecting the Unexpected (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914138/): wearable and mood features considered for next-day panic likelihood; prediction horizon is distinct from real-time detection.
 
-## 2. Clinical longitudinal monitoring
-CrossCheck [3] combines smartphone measurements and self-reports in a schizophrenia-spectrum cohort. The authors demonstrate a monitoring approach; this is not proof that a generic alarm or a suicide predictor works. Different diagnoses and trajectories mean its results cannot be directly generalized to depression.
+## Companion and safety
+- [VA PTSD Coach](https://www.ptsd.va.gov/appvid/mobile/ptsdcoach_app.asp) and [Israeli PTSD guide](https://shikum.mod.gov.il/medical/mental-therapy/ptsd-app) provide self-management resources; useful reference for coping UI, not proof of our system's effects.
+- [PCL-5](https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp) is a PTSD symptom questionnaire, not a substitute for clinical diagnosis.
+- [NICE NG225](https://www.nice.org.uk/guidance/ng225/chapter/recommendations): do not use risk scales to predict suicide/self-harm or allocate care. No suicide prediction or emergency assurance.
 
-RADAR-MDD [4] enrolled 623 participants with a history of major depression, using remote assessments and devices during longitudinal follow-up. Data availability and retention varied. This demonstrates why completeness and participant burden matter. Access to the underlying research data has not been established for MindGuard.
-
-## 3. Evidence quality and modeling
-Leaning et al. (2024) reviewed 24 studies involving 9,801 participants [5]. Their synthesis describes moderate performance, missing-data challenges and limited external validation. The proposed project therefore compares simple temporal baselines before attempting complex models, uses held-out participants, and reports abstention and coverage rather than only accuracy.
-
-The Depresjon dataset [6] offers activity recordings from 23 depressed participants and 32 controls, with depression ratings around the recording period. It can help evaluate activity feature extraction and group/score analysis. It does not automatically provide dated clinical deterioration events. Treat classification and longitudinal change detection as different tasks.
-
-## 4. Decision support and clinical safety
-NICE NG225 [7] advises against using risk scales for predicting future self-harm or suicide and against using broad risk categories to allocate care. MindGuard is therefore framed as a review aid for observable changes, never a suicide classifier or a substitute for individual clinical assessment. Anomaly scores are not medical risk probabilities.
-
-## 5. Research gap and contribution
-Existing systems already collect sensor and survey data. The contribution proposed here is a controlled comparison of personal baselines, population rules and multivariate change detection at a matched alert budget, including missingness and explanations. We have not established that this combination is unique across the literature. A larger search should challenge that claim.
-
-## Reference list
-1. Onnela JP, Rauch SL. Harnessing Smartphone-Based Digital Phenotyping to Enhance Behavioral and Mental Health. Neuropsychopharmacology. 2016;41:1691–1696. DOI: 10.1038/npp.2016.7. https://pubmed.ncbi.nlm.nih.gov/26818126/
-2. Wang R et al. StudentLife: Assessing Mental Health, Academic Performance and Behavioral Trends of College Students Using Smartphones. UbiComp 2014. https://cs.dartmouth.edu/~xia/publication/ubicomp14-studentlife/ubicomp14-studentlife.pdf
-3. Ben-Zeev D et al. CrossCheck: Integrating self-report, behavioral sensing, and smartphone use to identify digital indicators of psychotic relapse. 2017. https://pubmed.ncbi.nlm.nih.gov/28368138/
-4. RADAR-MDD: recruitment, retention, and data availability in a longitudinal remote measurement study. BMC Psychiatry, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC8860359/
-5. Leaning IE et al. From smartphone data to clinically relevant predictions: A systematic review of digital phenotyping methods in depression. Neuroscience & Biobehavioral Reviews. 2024;158:105541. DOI: 10.1016/j.neubiorev.2024.105541. https://doi.org/10.1016/j.neubiorev.2024.105541
-6. Garcia-Ceja E et al. Depresjon: A Motor Activity Database of Depression Episodes in Unipolar and Bipolar Patients. 2018. Dataset: https://doi.org/10.5281/zenodo.1219550
-7. NICE. Self-harm: assessment, management and preventing recurrence (NG225), recommendation section 1.6. https://www.nice.org.uk/guidance/ng225/chapter/recommendations
-
-## Next review work
-Search PubMed and IEEE/ACM for within-person digital phenotyping, change-point detection, missing-not-at-random sensing, clinician alert burden and prospective validation. Record queries, dates, exclusions, cohort, modality, labels, validation split and limitations. Locate a published comparable personalized baseline before declaring novelty.
+## Research gap
+Investigate personal baselines, multimodal/event-history ablation, data dropout and interpretable review. An integrated support workflow is a product contribution, not proof of scientific novelty. The added value of acute-event history requires same-person linked data. Next: document search strategy and compare methods, horizons, labels, participants and external validation.

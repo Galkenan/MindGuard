@@ -1,12 +1,13 @@
 # Prototype plan (not implemented)
 
-Synthetic demonstration screens:
+Synthetic demo screens:
+1. Home: PTSD check-in, medication reminders, data freshness, manual support button.
+2. Trends: activity/sleep/mood relative to baseline, event history, missing data, explained changes.
+3. Acute cue: possible distress, confirm/dismiss/skip and direct access to coping plan.
+4. Personal coping: offline curated guidance, scripted supportive exchange, trusted contact chooser and simulated call/message.
+5. Local recovery explorer: opt-in area/interests, fictional pottery/art/surf/peer support/clinic entries, activity vs clinical service and source/date.
+6. Clinician overview: assigned synthetic patients, trends, confirmed events, medication confirmation status and review items.
+7. Review detail: evidence, baseline, uncertainty, timestamps, acknowledge/resolve.
+8. Consent and settings: granular collection, trusted contacts, location opt-out, pause, revoke, review of what's shared.
 
-1. Patient home: today's check-in, reminder list, last sync and a clear demo label.
-2. Patient trends: activity and sleep relative to personal reference; missing data visibly distinct.
-3. Patient help: curated support-plan example and simulated request, with no claim of live monitoring.
-4. Clinician overview: assigned synthetic patients, open review items and data freshness.
-5. Review detail: observed values, reference, coverage, dates, model version, acknowledge/resolve controls.
-6. Consent and settings: permissions, pause collection, sharing scope and withdrawal.
-
-Use accessible language; charts must preserve units and dates. Avoid alarmist colors or labels that imply clinical risk. Prototype link and usability results: pending.
+Accessible responsive design; no alarmist labels, no clinical diagnosis or real emergency monitoring. Use fictional records and contact destinations. Prototype link and usability results pending.

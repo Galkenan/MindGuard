@@ -1,48 +1,33 @@
-# MindGuard — Project definition
+# MindGuard — PTSD project definition
 
-**Draft v0.1 | 21 December 2026 | Data Science final project**
+Draft v0.2 | December 2026 | Owner: Gal Kenan (Galkenan). Supervisor, institution, team and academic deadlines: pending.
 
-Owner: Gal Kenan (GitHub: Galkenan). Supervisor, institution, team membership and academic deadlines: to be confirmed.
+## Population and problem
+Adults with diagnosed PTSD undergoing outpatient care are the intended users. A clinic visit may not capture day-to-day fluctuations in symptoms, avoidance, activity, sleep and medication routines. Acute distress and panic-like episodes can also occur between appointments. The app supports patients and their treating team; it does not diagnose PTSD or assume that a sensor change proves a symptom.
 
-## Problem
-Outpatient psychiatric appointments provide intermittent observations. Patients may struggle to recall how their activity, sleep, mood or medication routine changed between appointments. Raw wearable data are noisy, incomplete and difficult to interpret. A clinician needs a concise longitudinal account, not a stream of sensor readings.
+## Primary research question
+Among adults with PTSD, does combining deviations from an individual's usual behavioral and physiological patterns with self-reported symptoms and frequency/duration of acute distress events improve prediction of independently measured PTSD symptom worsening over the next seven days, compared with population-level and single-modality baselines, at comparable false-alert burden?
 
-## Proposed system
-MindGuard combines permission-based phone/wearable summaries and voluntary patient inputs. It learns a personal baseline, identifies sustained measurable changes and presents the underlying observations with uncertainty. Patients receive reminders, non-clinical supportive content and summaries. Clinicians review changes; they retain authority over clinical decisions.
+## Hypotheses
+- H1: personal baseline deviations add predictive value relative to population-level rules.
+- H2: short-window heart-rate and movement features can discriminate reported acute events from other observed windows more effectively than heart rate alone.
+- H3: confirmed acute-event frequency/duration adds incremental value beyond daily sensor and survey features in predicting later symptom worsening (conditional on linked longitudinal data).
+- H4: explicit coverage/abstention reduces false certainty under missing measurements.
 
-## Research question
-Can personalized longitudinal modeling improve detection of independently documented changes in daily functioning, compared with common population-level rules, at a comparable false-alert rate?
+Primary endpoint: independently measured change in a prespecified validated PTSD symptom measure with repeated dated assessments, linked to the same participant, measured strictly after the prediction cutoff. Define a clinically reviewed meaningful change threshold and follow-up cadence before fitting. Acute event labels must have time and duration (and ideally clinical corroboration). No claim of clinical effectiveness or joint model feasibility from current datasets.
 
-### Hypotheses
-- H1: within-person robust baselines reduce false alerts at matched sensitivity compared with fixed rules.
-- H2: multivariate sensing adds value over single-feature rules when coverage is adequate.
-- H3: reporting coverage and abstaining on insufficient data is more robust to sensor dropout than interpreting missing readings as zero.
-
-These are hypotheses, not results. Quantitative targets will be set after inspecting a suitable dataset.
+Fallback: study prospective post-trauma questionnaire status using PerMed before/after data as exploratory association, and separately evaluate panic-like event classification if a suitable dataset is secured; synthetic sequences are engineering test data only.
 
 ## Stakeholders
-| Actor | Need |
-|---|---|
-| Adult outpatient (initial proposal: depression follow-up) | Understand own trends, remember prescribed schedule, control data sharing |
-| Treating clinician | See explained changes and reliable summaries; review follow-up requests |
-| Researcher | Reproducible feature extraction and evaluation without identifiable information |
-| Admin | Manage test accounts and clinician assignments, not inspect health data by default |
+Patient (autonomy, actionable support), treating psychiatrist/clinician (interpretable changes and review), chosen trusted contact (consented communication only), resource curator (verified listings), researcher (reproducibility), admin (limited access).
 
-## Scope
-Must: reproducible import of permitted de-identified data, daily features, personal baseline, comparison models, synthetic patient app, simulated medication reminders/confirmations, clinician dashboard, explained review alerts, provenance and privacy controls.
-Should: one real device integration in a sandbox, voluntary check-ins, weekly summaries, clinician feedback.
-Later: multiple device vendors, patient-authorized location-derived aggregates, free-text assistant, clinical pilot and EHR integration.
-Excluded: diagnosis, treatment selection or dosage changes, clinical suicide risk classification, autonomous emergency dispatch, actual patient surveillance, real-world clinical promises.
+## Product scope
+Long-term monitoring; functioning/avoidance-related proxies; acute-event cues; personalized AI; medication reminders and reported confirmation; coping plan and optional supportive chat; contact chosen person; geographically relevant optional activities/workshops and treatment/resource discovery; clinician dashboard with explained review items. See [support design](11-patient-support.md).
+
+MVP: offline research, simulated sensor streams, curated coping content and local catalog, mock contacts and notifications, role-based dashboard; no live clinical deployment. Actual wearable streaming, live directory, LLM and clinical pilot require separate feasibility, permission and safety gates.
 
 ## Success criteria
-1. A reviewer can reproduce the dataset audit and experiment using documented steps.
-2. The same held-out population and time periods are used for model comparisons.
-3. The demo shows both meaningful changes and ordinary behavior without false certainty.
-4. Insufficient or stale data are visible as missing, not interpreted as clinical stability or deterioration.
-5. A clinician account can only see assigned consenting synthetic patients; unrelated accounts cannot access records.
-
-## Clinical boundary
-The system may help initiate a human review; it cannot guarantee detection or response. Explicit requests for help remain visible independently of any model score. A real-world deployment requires defined human staffing, consent, clinical oversight, privacy and ethical approvals. No real patient data or emergency notifications in the student demo.
+Reproducible audit and model comparisons, held-out participant/time evaluation, incremental feature ablations when feasible, alert burden/coverage, explicit unsupported data tasks, visible support regardless of model score, patient control of sharing, clear simulated notification state, clinician review of explained observations. No target performance assumed.
 
 ## One-sentence pitch
-A longitudinal, personalized and explainable behavioral monitoring research prototype supporting psychiatric follow-up between appointments.
+A personalized PTSD research and support companion combining day-to-day changes, acute distress cues and patient-directed support with clinician-reviewed insights.

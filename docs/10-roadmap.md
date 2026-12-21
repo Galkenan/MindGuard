@@ -1,21 +1,17 @@
-# Milestones and open decisions
+# PTSD project milestones
 
-Draft v0.1. Dates, workload and team assignments are proposals; no supervisor or course requirements have been confirmed.
+Draft v0.2. No dates or course requirements confirmed.
 
-| Milestone | Deliverable | Gate |
-|---|---|---|
-| M0 Scope | Definition, evidence, requirements, design | Supervisor approves scope and task |
-| M1 Data feasibility | Data dictionary, provenance, label audit, synthetic fixtures | FE1 go/no-go |
-| M2 Baselines | Reproducible feature extraction, M0/M1 comparison | Leakage and missingness tests |
-| M3 Multivariate model | M2 and optional M3 with held-out evaluation | Report alert burden, coverage, uncertainty |
-| M4 Demo | Patient and clinician UI, simulated reminders and review queue | AT01–AT12, access/consent tests |
-| M5 Evaluation | Error analysis, ablations, usability walk-through | Claims match actual evidence |
-| M6 Submission | Report, presentation and reproducible setup | Independent demo run |
+| Milestone | Deliverable / gate |
+|---|---|
+| M0 Scope | Confirm PTSD population, central question, supervisor and acceptance criteria |
+| M1 Data feasibility | PerMed audit recorded; reproduce experiment code; audit Korean panic archive, Reeves and Hebrew University data; request linked cohort via supervisor |
+| M2 Longitudinal baseline | Compare personal vs population features if longitudinal labels exist; otherwise report exploratory associations and synthetic monitoring |
+| M3 Acute baseline | Time resolution and timed labels verified; contextual model and event-level evaluation, false alerts/coverage |
+| M4 Integration | Test added event-history value only with linked cohort; otherwise separate tasks with transparent synthetic workflow |
+| M5 Patient companion | Coping plan, manual help, optional scripted chat, mock contact and resource browser |
+| M6 Clinician dashboard | Explain trends, confirmed events, reminder confirmations and review queue; test access/consent/notification states |
+| M7 Evaluation | Held-out metrics, error analysis, ablations, missingness, simulated UX usability |
+| M8 Submission | Report, slides, reproducible scripts and demo; clinical claims limited to evidence |
 
-## Next three tasks
-1. Confirm course format, supervisor, team and deadline.
-2. Verify Depresjon or other approved dataset access, inspect data dictionary and choose a clinical vs engineering research task.
-3. Define the baseline experiment and acceptance checks before building UI.
-
-## Open decisions
-Target population, outcome definition, one device integration, frontend stack, consent workflow, retention policy, language, reviewer availability and compute budget. Record decisions and reasons in meeting log. No pilot participants have been recruited.
+Immediate next tasks: obtain data files / audit acute labels; reproduce PerMed analysis in versioned notebook; request same-subject longitudinal PTSD assessments and timed events; confirm research scope with supervisor. No real clinical pilot or actual notifications without separate approvals, device feasibility and clinical oversight.

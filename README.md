@@ -1,84 +1,75 @@
 # MindGuard AI
 
-**Personalized digital phenotyping and clinician-reviewed behavioral monitoring for psychiatric care**
+**Personalized PTSD monitoring, early warning and in-the-moment support**
 
-Data Science Final Project | Phase 1: Definition, research and design | Draft v0.1 — December 2026
+Data Science Final Project | Phase 1: Research and design | Draft v0.2 — December 2026
 
-## Motivation
+## Problem and goal
 
-Psychiatric follow-up appointments capture snapshots of a patient's condition. Changes in daily functioning, sleep, activity and treatment engagement can occur between visits. MindGuard explores how consented smartphone and wearable measurements, combined with patient-reported information, can help patients and their care teams understand these longitudinal changes.
+MindGuard is designed around adults diagnosed with post-traumatic stress disorder (PTSD) who receive outpatient psychiatric or psychological follow-up. Between appointments, shifts in sleep, everyday functioning, avoidance, distress and treatment engagement may be difficult to notice or communicate. The project investigates whether consented smartphone/wearable measurements, voluntary reports and personal baselines can help identify changes earlier and support the patient and treating team.
 
-## Research question
+## Primary research question
 
-Can a personalized multimodal behavioral monitoring model detect sustained changes in daily functioning more effectively than fixed population-level thresholds, while maintaining an acceptable false-alert burden?
+**Among adults with PTSD, does combining deviations from an individual's usual behavioral and physiological patterns with self-reported symptoms and the frequency/duration of acute distress events improve prediction of independently measured PTSD symptom worsening over the following seven days, compared with population-level and single-modality baselines, at a comparable false-alert burden?**
 
-## Proposed solution
+This is a prospective research question, not a demonstrated capability. The primary outcome requires repeated, dated PTSD symptom assessments in the same participants. If suitable linked longitudinal data cannot be obtained, the empirical project will narrow to the two separately testable tasks below, not fabricate a joint outcome.
 
-- **Patient app:** mood check-ins, optional journal, medication reminders based on the prescribed schedule, and accessible summaries of personal trends.
-- **Data pipeline:** imports consented activity and sleep aggregates from one supported source; records provenance, coverage and missingness. Additional wearable or phone integrations are future work.
-- **Personalized analytics:** learns an individual's baseline, identifies sustained deviations and explains which measurements contributed.
-- **Clinician dashboard:** displays longitudinal trends, reported adherence, data quality and reviewable alerts. The clinician decides whether follow-up is appropriate.
-- **Safety pathway:** displays a pre-agreed support plan and routes explicit help requests through a human-reviewed workflow in the demonstration.
+- **Long-term monitoring:** test whether personal baseline deviations and multimodal features improve detection/forecasting of symptom change compared with general rules.
+- **Acute event detection:** test whether short-window physiological and movement features identify self-reported acute panic/distress events while distinguishing ordinary activity, artifacts and insufficient data.
+- **Integration hypothesis:** evaluate incremental value of confirmed acute-event history for later symptom worsening only if both types of labels are available in the same cohort.
+
+## Product vision
+
+| Module | Purpose |
+|---|---|
+| Long-Term Monitoring | Detect unusual trends in sleep, mobility, activity, mood and functioning |
+| Acute Distress / Panic Detection | Identify possible hyperarousal or panic-like events; ask the patient for confirmation, never diagnose from a sensor alone |
+| Personalized AI | Learn each patient's reference patterns; explain observable deviations and abstain when data are insufficient |
+| Patient Companion | Medication reminders, check-ins, accessible summaries, a personalized coping plan and on-demand support |
+| Support Network | Patient-selected trusted contacts, one-tap call/message options and a simulated clinician review workflow |
+| Local Recovery Explorer | Discover optional nearby peer groups, rehabilitation services, supervised activities and workshops (e.g., pottery, surfing, art, gentle activity) matched to preferences and clinician guidance |
+| Psychiatrist Dashboard | Review trends, symptom reports, confirmed events, medication confirmations, coverage and explained alerts |
+
+The companion aims to offer a timely cue, similar in spirit to an assistive companion, not to replace a service animal or human support. It can suggest previously agreed coping steps, offer a bounded supportive conversation, and let the patient choose to contact someone. Acute distress never requires a model alert to access support. Activities are optional wellbeing/community resources, not prescribed PTSD treatment or proof of benefit.
 
 ```mermaid
 flowchart TD
-  A[Consented phone / wearable data] --> D[Daily feature pipeline]
-  B[Patient check-ins] --> D
-  C[Medication confirmation logs] --> D
-  D --> E[Quality and missingness checks]
-  E --> F[Personal baseline and anomaly model]
-  F --> G[Explainable change summary]
-  G --> H[Patient dashboard]
-  G --> I[Clinician review queue]
+  A[Consented phone and wearable data] --> D[Daily feature pipeline]
+  A --> W[Short-window feature pipeline]
+  B[Patient check-ins and medication confirmations] --> D
+  D --> L[Personal baseline and longitudinal model]
+  W --> E[Acute event model]
+  E --> F[Ask patient to confirm or dismiss]
+  F --> L
+  F --> S[Patient coping plan and optional support contact]
+  L --> R[Explained review item]
+  R --> C[Clinician dashboard]
+  S --> P[Patient companion]
+  G[Opt-in area and activity preferences] --> H[Curated resource explorer]
+  H --> P
 ```
 
-## Academic contribution
+## Phase 1 feasibility results
 
-Compare fixed thresholds (M0), robust within-person baselines (M1), and multivariate anomaly detection (M2). Evaluate a combined model (M3) only if the available data support it. Candidate approaches include rolling median/MAD, change-point detection and Isolation Forest. Use held-out participants and chronological splits; report precision, recall, false alerts per patient-week, detection delay, coverage and performance under missing data. Synthetic changes may test engineering behavior but cannot establish clinical effectiveness.
+We inspected four files from the Israeli PerMed research archive (Zenodo record 15298806). The regression CSV has 2,336 rows (535 questionnaire-positive); Fig3B contains 478 participant-level before/after records (83 questionnaire-positive) with 158 complete across four paired measures. Fig3A has 252,612 dated stress observations but no participant identifier. Preliminary held-out ROC-AUC is about 0.665 for survey/demographic regression and 0.560 for the combined before/after model on all 478 records. These exploratory results concern later questionnaire status, not clinical relapse or real-time panic detection. See [data audit](docs/08-data-and-evaluation.md).
 
-## Initial MVP
+## MVP and boundaries
 
-| In scope | Deferred |
-|---|---|
-| Adults in outpatient depression follow-up (proposed population) | Broader diagnostic groups |
-| Public or authorized de-identified datasets and synthetic demo data | Live clinical deployment |
-| Activity, sleep and optional patient-reported check-ins | Multiple commercial wearable integrations |
-| Medication reminders and self-reported confirmation | Automated medication decisions |
-| Personal change score and clinician dashboard | Autonomous crisis prediction or escalation |
-| Reproducible evaluation and local demo | Production medical-record integration |
+The academic MVP includes a reproducible offline analysis, synthetic patient and clinician workflows, a demonstrable long-term monitor, an acute-event research pipeline conditional on data, curated coping-plan UI, mock contact and clinician notifications, and a fictional/curated local activity catalog. Real device access, conversational AI, verified live resources and any real clinical pilot are separate gated milestones. No clinical deployment, automatic medication decisions, diagnosis, suicide prediction, unattended emergency dispatch or guaranteed real-time coverage.
 
-## Candidate research data and prior work
+## Documentation
 
-- [CrossCheck and StudentLife datasets](https://pbh.tech.cornell.edu/data.html)
-- [Depresjon actigraphy dataset](https://datasets.simula.no/depresjon/)
-- [RADAR-MDD longitudinal study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9564033/)
-- [mindLAMP digital psychiatry platform](https://docs.lamp.digital/docs/)
-- [NICE self-harm guidance](https://www.nice.org.uk/guidance/ng225/chapter/recommendations)
+- [Project definition and hypotheses](docs/01-project-definition.md)
+- [Literature review](docs/02-literature-review.md)
+- [Competitor review](docs/03-competitors-review.md)
+- [Engineering analysis](docs/04-project-analysis.md)
+- [Evidence and alternatives](docs/05-evidence-and-alternatives.md)
+- [Testable requirements](docs/06-requirements.md)
+- [Detailed design](docs/07-detailed-design.md)
+- [Data audit and evaluation](docs/08-data-and-evaluation.md)
+- [Privacy and clinical safety](docs/09-privacy-and-clinical-safety.md)
+- [Roadmap](docs/10-roadmap.md)
+- [Patient support and local recovery resources](docs/11-patient-support.md)
+- [Prototype plan](docs/prototype/README.md) · [Business planning](docs/business-plan/README.md) · [Meeting log](docs/meetings/README.md)
 
-Dataset labels, access, permitted uses and suitability for longitudinal evaluation must be checked before experiments. Existing platforms demonstrate feasibility; novelty must be demonstrated through the research comparison, not assumed.
-
-## Safety and privacy
-
-MindGuard is an academic research prototype, not a diagnostic tool, treatment recommendation engine, emergency service or suicide prediction system. A change in sensor data is not proof of a clinical event. Missing readings and unconfirmed medication doses are not evidence of nonadherence. No automatic treatment changes, clinical risk labels or emergency messages to real people will be generated in the MVP. Any future clinical pilot requires appropriate ethics review, informed consent, clinician oversight and a defined response protocol. Do not commit real patient records, precise locations, credentials or restricted datasets.
-
-## Project documentation
-
-- [01-project-definition.md](docs/01-project-definition.md) — draft
-- [02-literature-review.md](docs/02-literature-review.md) — draft
-- [03-competitors-review.md](docs/03-competitors-review.md) — draft
-- [04-project-analysis.md](docs/04-project-analysis.md) — draft
-- [05-evidence-and-alternatives.md](docs/05-evidence-and-alternatives.md) — draft
-- [06-requirements.md](docs/06-requirements.md) — draft
-- [07-detailed-design.md](docs/07-detailed-design.md) — draft
-- [08-data-and-evaluation.md](docs/08-data-and-evaluation.md) — draft
-- [09-privacy-and-clinical-safety.md](docs/09-privacy-and-clinical-safety.md) — draft
-- [10-roadmap.md](docs/10-roadmap.md) — draft
-- [prototype/README.md](docs/prototype/README.md) — draft
-- [meetings/README.md](docs/meetings/README.md) — draft
-- [business-plan/README.md](docs/business-plan/README.md) — draft
-
-All documents are Phase 1 drafts; no implemented or validated clinical system is claimed.
-
-## Next milestone
-
-Select a dataset with appropriate labels and access, specify the baseline algorithms and study split, and design a small reproducible feasibility experiment. Technology choices, team roles, supervisor and deadlines are pending confirmation.
+No personal health records, raw sensor files or location traces are stored in Git. This is a research prototype, not an approved clinical device. Supervisor, academic requirements and deadlines remain to be confirmed.

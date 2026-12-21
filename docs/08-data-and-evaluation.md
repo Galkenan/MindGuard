@@ -1,45 +1,47 @@
-# Dataset selection and evaluation protocol
+# PTSD data inventory, initial audit and evaluation
 
-Draft v0.1. No dataset files have been acquired or verified for use in MindGuard.
+Draft v0.2 — preliminary feasibility results, not clinical validation.
 
-## Candidate inventory
-| Dataset / study | Documented information | Suitable task | Key limitation / access check |
-|---|---|---|---|
-| [Depresjon](https://doi.org/10.5281/zenodo.1219550) | Actigraphy, 23 depressed participants + 32 controls; activity series and depression scores | Daily feature extraction, exploratory group/score analyses | Limited longitudinal outcome timing; verify license (catalog lists CC BY-NC 4.0) |
-| [StudentLife](https://pbh.tech.cornell.edu/data.html) | 48 students, ten weeks, smartphone sensing | Time-series engineering and self-report association | Non-clinical cohort; inspect labels and terms |
-| [CrossCheck](https://pbh.tech.cornell.edu/data.html) | De-identified smartphone arm of schizophrenia-spectrum longitudinal study | Candidate within-person change analysis | Different clinical population; confirm event labels and exact access terms |
-| [RADAR-MDD](https://pmc.ncbi.nlm.nih.gov/articles/PMC8860359/) | 623 people with history of depression, remote measurements | Potential clinical longitudinal evaluation | Publication does not establish dataset access; application/permissions need verification |
+## Dataset inventory
 
-## FE1 dataset audit checklist
-- Record source URL, license/approval, version, checksum, access restrictions and processing location.
-- Record subjects, per-subject observation days, timezone, measurement frequency, units, coverage and missing intervals.
-- Record outcome definitions, assessment cadence and linkage to timestamps; independent labels preferred.
-- Count eligible subjects and dated events; document exclusion and selection bias.
-- Decide task before fitting models. Do not transform cross-sectional labels into daily deterioration labels.
-- Keep raw records outside Git; share only code, permitted aggregates and synthetic fixtures.
+| Source | Access and inspected status | Intended use / limitation |
+|---|---|---|
+| [PerMed](https://zenodo.org/records/15298806) | Open analysis archive, CC BY 4.0 per repository; four files inspected, checksums matched | Israeli questionnaire status and before/after features; not a diagnosed longitudinal follow-up cohort |
+| [Reeves & Fisher](https://openesmdata.org/datasets/0034_reeves/) | Open, CC BY-NC 4.0; not yet inspected | 20 participants, repeated PTSD symptom reports without sensors |
+| [Hebrew University](https://data.mendeley.com/datasets/d2zyvd3yj2/1) | Open CC BY 4.0; not yet inspected | 377 Israeli survey participants; cross-sectional |
+| [Panic symptoms](https://zenodo.org/records/14190139) | Open, CC BY per publication; not yet inspected | Timed reports and wearable lifelogs, mixed diagnoses; confirm resolution, labels and PTSD sample |
+| [MAVERICK](https://doi.org/10.1371/journal.pone.0332239) | Researcher request; not obtained | Veterans, longitudinal wearable and repeated symptom reports; no public participant records |
+| [Hyperarousal study](https://doi.org/10.1371/journal.pone.0267749) | Restricted request; not obtained | PTSD-specific timed physiological events |
+| [AURORA](https://nda.nih.gov/edit_collection.html?id=2526) | Controlled access; not obtained; catalog wearable availability not established | Repeated clinical/symptom outcomes, assess actual linked streams |
 
-## Experimental design
-Primary task (conditional): detect sustained changes linked to independently measured functioning or symptom change. Clinician-confirmed events are preferred where available, otherwise define an exploratory outcome using dated validated self-reports with a documented decision rule. If no adequate longitudinal labels are available, restrict the study to descriptive associations and engineering detection of simulated perturbations; do not report clinical predictive validity.
+Never join unrelated individuals from separate datasets. No raw patient-level research records, precise locations or dataset files committed to Git.
 
-Split by participant into training/development/test where possible; report counts. Within each participant use chronological calibration and evaluation windows, never future data for preprocessing. Fit thresholds, scales, imputers and hyperparameters on training/development only; freeze the test protocol. For a new held-out person, allow only their pre-evaluation baseline. Bootstrap CIs by participant, not day. If event counts are too small, report uncertainty and avoid generalization.
+## PerMed audit (21 December 2026)
 
-Compare M0 fixed rules, M1 robust personal baseline, M2 multivariate detector, M3 optional multimodal. Compare at a matched alert rate or matched sensitivity; report actual operating points.
+| File | Verified shape | Key finding |
+|---|---|---|
+| data_for_logistic_regression_ptsd.csv | 2,336 × 10 incl. index and target; 535 positive, 1,801 negative; 8 predictors; no explicit missing values | Demographics, news exposure, prior PTSD; no sensors or subject-linked dates |
+| Fig3A_data.pkl | 252,612 × 3; 1,094 dates (2020-11-29–2023-11-30) | Date, questionnaire stress and status; no participant ID. Rows are observations, not independent patients |
+| Fig3B_data.pkl | 478 × 9; 83 positive, 395 negative; 158 complete paired records (26 positive) | Paired before/after weighted measures: mood, steps, self-reported sleep quality/time. No continuous sensor timeline or repeated PTSD outcome |
+| Figure 3.ipynb | Published plotting notebook | Inspected as JSON, no notebook execution; verified meaning of paired periods using source article |
 
-## Metrics
-| Metric | Definition |
-|---|---|
-| Event sensitivity | proportion of independently defined events with a matching first alert in prespecified evaluation window |
-| Alert precision | fraction of alerts matched to a documented event; unmatched not automatically clinically wrong |
-| Alert burden | unmatched alerts per observed participant-week, plus total alerts per week |
-| Detection delay | first matched alert time minus event reference time; report median/IQR and censored misses separately |
-| Coverage | fraction of requested subject-days eligible for scoring; separate missing/insufficient baseline |
-| AUPRC | when daily or window labels and scores genuinely support it; report class prevalence |
-| Statistical uncertainty | participant-bootstrap confidence intervals and paired comparisons |
+MD5: regression dd4da557b9a9c2b862e4f02c0c6b2a3c; Fig3A e700ccf458e70387d55c6df83ebbaa70; Fig3B 94ba3cfc7d98d5682d1a5a5e436971d4; notebook 8d9f8aefa0e8f968ef7eaf6569f5dda2. Pickle files were inspected and loaded with restricted class resolution after checksum verification; do not execute/arbitrarily unpickle unknown data.
 
-Define one-to-one event matching and window width before test. Report missing-label periods separately, not as negative labels. If using self-report in M3, avoid using the same score at the same time as both predictor and target. Prefer forecasting or independent outcomes, with explicit horizon.
+Paired descriptive findings (negative vs positive later questionnaire groups): mean steps declined 20.2% vs 28.8% (431 paired records); mood 22.0% vs 36.1% (187); sleep quality 8.7% vs 20.7% (186); sleep time 2.6% vs 8.1% (186). Associations only, not causal or patient-specific prognoses.
 
-## Robustness and reproducibility
-Ablate modalities; test simulated dropouts, changing device sampling, weekday/weekend differences and baseline drift. Inject synthetic shifts only into permitted or generated sequences, with reproducible seeds. Save config, environment lock, feature manifest, split manifest (pseudonyms permitted only if authorized), model version, aggregate metrics and plots. Report confidence intervals and failed experiments.
+### Preliminary baseline runs
+Regression CSV: stratified group 5-fold CV (same exact predictor profiles kept together), logistic regression ROC-AUC 0.665, AP 0.381, F1 0.425; random forest 0.666/0.364/0.414. Prevalence 0.229. No external test or tuning. Logistic preprocessing: scale age, one-hot categorical, balanced class weights; RF 300 trees, min leaf 15.
 
-## Feasibility decision record
-Status: pending. Dataset selection, label definition, baseline duration, sample size, evaluation window, split and operating point must be confirmed following audit. No experiment result exists yet.
+Fig3B: 5-fold stratified CV repeated 5 times, seed 42; class-balanced logistic regression with within-fold median imputation plus missingness indicators and scaling; baseline and paired changes. All 478 rows: steps ROC-AUC 0.543/AP 0.215; self-report 0.556/0.257; combined 0.560/0.260; prevalence 0.174. Complete-case subset combined 0.649/0.369 (158 records) is a selected subset, not directly comparable. No external validation, tuning or clinical use; no reproducible script committed yet.
+
+## Target and go/no-go
+Primary planned outcome: independently assessed PTSD symptom worsening across next seven days in the same person, using a prespecified validated measure with matching assessment cadence. A questionnaire-positive label obtained later after trauma is not a longitudinal relapse event. PerMed alone cannot validate personalized ongoing monitoring or acute event detection.
+
+Acute task: timestamped reported panic/distress episodes, compare pre/event windows versus non-event windows; define detection vs prediction explicitly. Unlabeled windows are not automatically negatives. For a joint model, require both event history and repeated PTSD outcomes, linked within each person; otherwise report separate tasks and an explicitly synthetic integration demo.
+
+## Evaluation design
+- Split by participant; use chronological feature and prediction windows, only past data for personal calibration, imputation and scaling fitted within training folds. Tune on development only; freeze test and report class balance, coverage, uncertainty.
+- Compare population thresholds, personal baseline, multivariate sensing, self-report and confirmed event history ablations when labels support them. Use same test subjects and alert budget; compare PR-AUC, ROC-AUC, precision, recall, F1 and calibration (if predicted probabilities are used).
+- Track false alerts/patient-week for long-term and false prompts/patient-day for acute mode; event sensitivity, delay to detection, coverage/abstention, data latency and event matching policy. Participant-bootstrap intervals, not per-row pseudo-replication.
+- Separate real labeled data from synthetic shifts and simulated UX; no clinical guarantees. Check sensor dropout, common context/exertion, drift, subgroup sample sizes and device variation. Record configs, environment, splits, provenance and failed experiments.
+- Next: audit panic archive, seek participant-linked PerMed/MAVERICK via supervisor, audit repeated symptom dataset, then commit reproducible experiment code and aggregate plots only.

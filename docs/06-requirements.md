@@ -1,6 +1,6 @@
 # Testable MVP requirements
 
-Draft v0.1. All acceptance tests operate on synthetic or permitted de-identified data; none have been implemented or run.
+Draft v0.2. All acceptance tests operate on synthetic or permitted de-identified data; none have been implemented or run.
 
 | ID | Priority | Requirement | Acceptance check |
 |---|---|---|---|
@@ -20,7 +20,15 @@ Draft v0.1. All acceptance tests operate on synthetic or permitted de-identified
 | R14 | Must | Audit access and review actions | Unauthorized access rejected and logged without clinical text |
 | R15 | Should | One device adapter | User can revoke permission; import indicates source and last sync |
 | R16 | Should | Clinician-approved supportive resources | Only curated static content; no diagnosis or prescription |
-| R17 | Later | Multiple vendors, NLP and clinical pilot | Separate ethics, safety, feasibility and access review |
+| R17 | Later | Multiple vendors and clinical pilot | Separate ethics, safety, feasibility and access review |
+| R18 | Must | Acute-event research pipeline and synthetic cue | Short-window input coverage checked, cue labeled uncertain, no diagnosis or medical assurance |
+| R19 | Must | Confirm/dismiss/record distress event | Patient can report without sensors; dismissals not recorded as clinical episodes; no response stays unknown |
+| R20 | Must | Personal coping plan available on demand | Curated actions accessible offline, quiet mode and stop option; never gated by algorithm |
+| R21 | Must | Trusted-contact options | User chooses contact and channel; simulated call/message shows pending/sent/failed only as actually observed |
+| R22 | Must | Local recovery resource browser | Fictional/curated catalog filter by chosen area/interests; source/date and activity vs clinical service clearly distinguished |
+| R23 | Should | Bounded supportive conversation | Prototype uses approved scripted content; optional live AI requires separate safety and privacy evaluation |
+| R24 | Should | Weekly event history and clinician context | Confirmed, dismissed and unknown events tracked separately; data coverage and uncertainty shown |
+| R25 | Later | Verified live directory and real user-initiated contact integration | Freshness, permissions, access, failure states and clinical governance verified |
 
 ## Quality requirements (proposed demo targets)
 - Q1: at least 95% of daily scoring calls complete within 1 second on a recorded local test machine (1,000 synthetic daily histories; report p95).
@@ -34,4 +42,4 @@ Draft v0.1. All acceptance tests operate on synthetic or permitted de-identified
 No actual medication dispensing, verification of ingestion, patient diagnosis, emergency detection guarantees, real-person notification, crisis classification, clinical deployment, raw location or message logs. No patient data in Git.
 
 ## Traceability
-R03–R04 support FE1; R07–R09 and R13 support FE2; R01–R02, R10–R12, R14 support FE3. Detailed workflow: [07](07-detailed-design.md).
+R03–R04 support FE1; R07–R09 and R13 support FE2; R01–R02, R10–R12, R14 support FE3; R18–R19 support FE4; R24 supports FE5; R20–R23/R25 support FE6. Detailed workflow: [07](07-detailed-design.md).
