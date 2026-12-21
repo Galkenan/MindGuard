@@ -1,0 +1,36 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data and outputs (keep authorized material out of Git)
+data/
+datasets/
+artifacts/
+models/
+outputs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python / notebooks
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+build/
+.dart_tool/
+.idea/
+.vscode/
+.DS_Store

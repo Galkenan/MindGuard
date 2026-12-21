@@ -61,17 +61,23 @@ Dataset labels, access, permitted uses and suitability for longitudinal evaluati
 
 MindGuard is an academic research prototype, not a diagnostic tool, treatment recommendation engine, emergency service or suicide prediction system. A change in sensor data is not proof of a clinical event. Missing readings and unconfirmed medication doses are not evidence of nonadherence. No automatic treatment changes, clinical risk labels or emergency messages to real people will be generated in the MVP. Any future clinical pilot requires appropriate ethics review, informed consent, clinician oversight and a defined response protocol. Do not commit real patient records, precise locations, credentials or restricted datasets.
 
-## Planned documentation
+## Project documentation
 
-- Project definition and research objectives
-- Literature review with verified sources
-- Competitor and alternatives review
-- System analysis and architecture
-- Testable MVP requirements and acceptance criteria
-- Detailed alert and review workflow design
-- Dataset selection and evaluation protocol
-- Privacy, safety and governance
-- Project milestones and meeting log
+- [01-project-definition.md](docs/01-project-definition.md) — draft
+- [02-literature-review.md](docs/02-literature-review.md) — draft
+- [03-competitors-review.md](docs/03-competitors-review.md) — draft
+- [04-project-analysis.md](docs/04-project-analysis.md) — draft
+- [05-evidence-and-alternatives.md](docs/05-evidence-and-alternatives.md) — draft
+- [06-requirements.md](docs/06-requirements.md) — draft
+- [07-detailed-design.md](docs/07-detailed-design.md) — draft
+- [08-data-and-evaluation.md](docs/08-data-and-evaluation.md) — draft
+- [09-privacy-and-clinical-safety.md](docs/09-privacy-and-clinical-safety.md) — draft
+- [10-roadmap.md](docs/10-roadmap.md) — draft
+- [prototype/README.md](docs/prototype/README.md) — draft
+- [meetings/README.md](docs/meetings/README.md) — draft
+- [business-plan/README.md](docs/business-plan/README.md) — draft
+
+All documents are Phase 1 drafts; no implemented or validated clinical system is claimed.
 
 ## Next milestone
 
