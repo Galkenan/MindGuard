@@ -14,4 +14,6 @@ Draft v0.2. No dates or course requirements confirmed.
 | M7 Evaluation | Held-out metrics, error analysis, ablations, missingness, simulated UX usability |
 | M8 Submission | Report, slides, reproducible scripts and demo; clinical claims limited to evidence |
 
+The [English offline prototype](prototype/README.md) demonstrates parts of M2–M6 with synthetic inputs. Real-world validation, patient-linked outcomes, authentication, secure sharing, clinician approval of content and live integrations are outstanding.
+
 Immediate next tasks: obtain data files / audit acute labels; reproduce PerMed analysis in versioned notebook; request same-subject longitudinal PTSD assessments and timed events; confirm research scope with supervisor. No real clinical pilot or actual notifications without separate approvals, device feasibility and clinical oversight.

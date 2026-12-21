@@ -1,6 +1,6 @@
 # Patient companion, acute support and local recovery explorer
 
-Draft v0.2 — proposed design, not implemented.
+The [English demo](prototype/README.md) implements a synthetic subset. The design below also describes future clinical review, device integration and verified resources.
 
 ## Patient journey
 1. An acute cue (possible distress, no diagnosis) or self-initiated help opens the support screen. Detecting distress is not a prerequisite for help.

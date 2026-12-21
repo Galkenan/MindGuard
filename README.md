@@ -2,7 +2,13 @@
 
 **Personalized PTSD monitoring, early warning and in-the-moment support**
 
-Data Science Final Project | Phase 1: Research and design | Draft v0.2 — December 2026
+Data Science Final Project | Research and interactive prototype | Draft v0.3 — December 2026
+
+## Try the English prototype
+
+Open [demo/index.html](demo/index.html) locally from the downloaded repository. Choose **Get support** to try grounding, guided chat or a simulated call. Run **High pulse at rest** on Today, then open **Psychiatrist** to review confirmed events. Explore includes fictional pottery workshops, guided surfing and professional services filtered by region.
+
+The demo uses synthetic data and runs offline. Reloading clears the session. No one receives calls, messages or alerts. See the [walkthrough, algorithms and limitations](docs/prototype/README.md). Run `node --test tests/*.test.js` for the automated checks.
 
 ## Problem and goal
 
@@ -55,7 +61,7 @@ We inspected four files from the Israeli PerMed research archive (Zenodo record 
 
 ## MVP and boundaries
 
-The academic MVP includes a reproducible offline analysis, synthetic patient and clinician workflows, a demonstrable long-term monitor, an acute-event research pipeline conditional on data, curated coping-plan UI, mock contact and clinician notifications, and a fictional/curated local activity catalog. Real device access, conversational AI, verified live resources and any real clinical pilot are separate gated milestones. No clinical deployment, automatic medication decisions, diagnosis, suicide prediction, unattended emergency dispatch or guaranteed real-time coverage.
+The planned academic MVP includes a reproducible offline analysis, synthetic patient and clinician workflows, a demonstrable long-term monitor, an acute-event research pipeline conditional on data, curated coping-plan UI, mock contact and clinician notifications, and a fictional/curated local activity catalog. Real device access, conversational AI, verified live resources and any real clinical pilot are separate gated milestones. No clinical deployment, automatic medication decisions, diagnosis, suicide prediction, unattended emergency dispatch or guaranteed real-time coverage.
 
 ## Documentation
 
@@ -70,6 +76,6 @@ The academic MVP includes a reproducible offline analysis, synthetic patient and
 - [Privacy and clinical safety](docs/09-privacy-and-clinical-safety.md)
 - [Roadmap](docs/10-roadmap.md)
 - [Patient support and local recovery resources](docs/11-patient-support.md)
-- [Prototype plan](docs/prototype/README.md) · [Business planning](docs/business-plan/README.md) · [Meeting log](docs/meetings/README.md)
+- [Prototype walkthrough](docs/prototype/README.md) · [Business planning](docs/business-plan/README.md) · [Meeting log](docs/meetings/README.md)
 
 No personal health records, raw sensor files or location traces are stored in Git. This is a research prototype, not an approved clinical device. Supervisor, academic requirements and deadlines remain to be confirmed.
