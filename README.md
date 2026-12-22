@@ -2,6 +2,15 @@
 
 ### Personalized PTSD Monitoring, Early Detection and Patient Support System
 
+## Demo videos
+
+Both videos use English audio and captions. They follow Dan through two fictional scenarios with simulated data.
+
+| Video | Length | What happens |
+| --- | --- | --- |
+| [In-the-moment support](docs/prototype/MindGuard-MVP-v2.mp4) | 0:52 | A rise in heart rate prompts MindGuard to check in. Dan describes how he feels and chooses a grounding exercise. |
+| [Between Sessions](docs/prototype/MindGuard-Between-Sessions.mp4) | 1:40 | Dan chooses what to share. Dr. Levin reviews his daily summary, changes in sleep and activity, and his request for a call before their next appointment. |
+
 ## 1. Project Definition
 
 MindGuard AI aims to develop an AI-powered system for continuous monitoring and personalized support for adults diagnosed with post-traumatic stress disorder (PTSD).
