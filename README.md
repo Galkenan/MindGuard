@@ -1,81 +1,32 @@
 # MindGuard AI
 
-**Personalized PTSD monitoring, early warning and in-the-moment support**
+[Project and videos](https://github.com/Galkenan/MindGuard/tree/main#readme) · [Requirements](https://github.com/Galkenan/MindGuard/blob/main/docs/06-requirements.md) · [Demo logic](https://github.com/Galkenan/MindGuard/blob/main/docs/prototype/README.md#what-the-demonstration-computes) · [Tests](tests/)
 
-Data Science Final Project | Research and interactive prototype | Draft v0.3 — December 2026
+This is the `development` branch. It contains the offline patient companion and psychiatrist dashboard. The project documents and videos live on [`main`](https://github.com/Galkenan/MindGuard/tree/main). Keep app changes here and update planning documents there.
 
-## Try the English prototype
+## Run locally
 
-Open [demo/index.html](demo/index.html) locally from the downloaded repository. Choose **Get support** to try grounding, guided chat or a simulated call. Run **High pulse at rest** on Today, then open **Psychiatrist** to review confirmed events. Explore includes fictional pottery workshops, guided surfing and professional services filtered by region.
+1. [Download the development branch](https://github.com/Galkenan/MindGuard/archive/refs/heads/development.zip) and extract the archive, or run `git switch development` in an up-to-date clone.
+2. Open [demo/index.html](demo/index.html) from your local copy in a browser. Keep the files in [demo/](demo/) together. GitHub displays the source code.
+3. Choose **Today** for the patient view or **Psychiatrist** for the review queue.
 
-The demo uses synthetic data and runs offline. Reloading clears the session. No one receives calls, messages or alerts. See the [walkthrough, algorithms and limitations](docs/prototype/README.md). Run `node --test tests/*.test.js` for the automated checks.
+No build, account or API key is required. To serve the demo locally, run `python3 -m http.server 8000 --directory demo --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8000).
 
-## Problem and goal
+This English demo uses two fictional profiles and a fixed day, December 21, 2026. State lives in one tab and resets on reload. Use synthetic inputs only. No network requests to services, background monitoring, real calls, messages, live chat, device permissions or actual medical care.
 
-MindGuard is designed around adults diagnosed with post-traumatic stress disorder (PTSD) who receive outpatient psychiatric or psychological follow-up. Between appointments, shifts in sleep, everyday functioning, avoidance, distress and treatment engagement may be difficult to notice or communicate. The project investigates whether consented smartphone/wearable measurements, voluntary reports and personal baselines can help identify changes earlier and support the patient and treating team.
+## Five-minute walkthrough
 
-## Primary research question
+1. **Today → Get support** works without measurements. Try Grounding and stop at any step. Choose Guided chat and select a feeling. Preview a call or message to a fictional contact, then simulate a failure. No one is contacted.
+2. **My plan** chooses the first tool and contact. Optionally enable learning, finish a tool and rate it. Turning learning off clears the ratings. Disable the sensor and check that Get support is still available.
+3. **Today → Live signal simulator** with the sensor enabled. Try Exercise and Poor signal, then High pulse at rest. Dismiss the prompt, advance 15 minutes and run again. Confirming distress opens support. Skipping leaves the prompt unconfirmed. A manual report and a request to the simulated review queue are separate actions.
+4. **Today → Start check-in** records any subset of symptoms, avoidance, social withdrawal, mood and energy. Open the medication reminder and record or clear a self-report. Change the reminder time in My plan and advance the demo clock. The in-app reminder reflects one daily occurrence. It sends no push notifications.
+5. **Trends** displays sample coverage, weekly and prior medians, daily values, reported medication status and event counts. **Psychiatrist** switches between two sample profiles and shows review evidence. Acknowledge and complete a review. Stop sharing in My plan and verify that Noam disappears from this view.
+6. **Explore** filters fictional listings by manually chosen region, interest, cost and wheelchair access. Try Central and Art for pottery, or North and Ocean for guided surfing. Favorites are session-only. The catalog has no live providers, verified credentials or referral function.
 
-**Among adults with PTSD, does combining deviations from an individual's usual behavioral and physiological patterns with self-reported symptoms and the frequency/duration of acute distress events improve prediction of independently measured PTSD symptom worsening over the following seven days, compared with population-level and single-modality baselines, at a comparable false-alert burden?**
+## Verification and limitations
 
-This is a prospective research question, not a demonstrated capability. The primary outcome requires repeated, dated PTSD symptom assessments in the same participants. If suitable linked longitudinal data cannot be obtained, the empirical project will narrow to the two separately testable tasks below, not fabricate a joint outcome.
+Run `node --test tests/*.test.js` with Node 22 or later. No packages are required. The model tests use synthetic fixtures. Flow tests execute the real UI handlers against a minimal document adapter. They cannot establish visual quality, keyboard accessibility, browser compatibility or security. Manually check responsive layouts, focus, Escape, offline loading and contrast before a presentation.
 
-- **Long-term monitoring:** test whether personal baseline deviations and multimodal features improve detection/forecasting of symptom change compared with general rules.
-- **Acute event detection:** test whether short-window physiological and movement features identify self-reported acute panic/distress events while distinguishing ordinary activity, artifacts and insufficient data.
-- **Integration hypothesis:** evaluate incremental value of confirmed acute-event history for later symptom worsening only if both types of labels are available in the same cohort.
+The profile selector demonstrates views only. It has no secure login, server authorization, persistence, audit log or staff monitoring. Never use it with real records. Clinical review of all content, a real response protocol and evaluation with linked longitudinal data remain outstanding. See [safety](https://github.com/Galkenan/MindGuard/blob/main/docs/09-privacy-and-clinical-safety.md) and [evaluation](https://github.com/Galkenan/MindGuard/blob/main/docs/08-data-and-evaluation.md).
 
-## Product vision
-
-| Module | Purpose |
-|---|---|
-| Long-Term Monitoring | Detect unusual trends in sleep, mobility, activity, mood and functioning |
-| Acute Distress / Panic Detection | Identify possible hyperarousal or panic-like events; ask the patient for confirmation, never diagnose from a sensor alone |
-| Personalized AI | Learn each patient's reference patterns; explain observable deviations and abstain when data are insufficient |
-| Patient Companion | Medication reminders, check-ins, accessible summaries, a personalized coping plan and on-demand support |
-| Support Network | Patient-selected trusted contacts, one-tap call/message options and a simulated clinician review workflow |
-| Local Recovery Explorer | Discover optional nearby peer groups, rehabilitation services, supervised activities and workshops (e.g., pottery, surfing, art, gentle activity) matched to preferences and clinician guidance |
-| Psychiatrist Dashboard | Review trends, symptom reports, confirmed events, medication confirmations, coverage and explained alerts |
-
-The companion aims to offer a timely cue, similar in spirit to an assistive companion, not to replace a service animal or human support. It can suggest previously agreed coping steps, offer a bounded supportive conversation, and let the patient choose to contact someone. Acute distress never requires a model alert to access support. Activities are optional wellbeing/community resources, not prescribed PTSD treatment or proof of benefit.
-
-```mermaid
-flowchart TD
-  A[Consented phone and wearable data] --> D[Daily feature pipeline]
-  A --> W[Short-window feature pipeline]
-  B[Patient check-ins and medication confirmations] --> D
-  D --> L[Personal baseline and longitudinal model]
-  W --> E[Acute event model]
-  E --> F[Ask patient to confirm or dismiss]
-  F --> L
-  F --> S[Patient coping plan and optional support contact]
-  L --> R[Explained review item]
-  R --> C[Clinician dashboard]
-  S --> P[Patient companion]
-  G[Opt-in area and activity preferences] --> H[Curated resource explorer]
-  H --> P
-```
-
-## Phase 1 feasibility results
-
-We inspected four files from the Israeli PerMed research archive (Zenodo record 15298806). The regression CSV has 2,336 rows (535 questionnaire-positive); Fig3B contains 478 participant-level before/after records (83 questionnaire-positive) with 158 complete across four paired measures. Fig3A has 252,612 dated stress observations but no participant identifier. Preliminary held-out ROC-AUC is about 0.665 for survey/demographic regression and 0.560 for the combined before/after model on all 478 records. These exploratory results concern later questionnaire status, not clinical relapse or real-time panic detection. See [data audit](docs/08-data-and-evaluation.md).
-
-## MVP and boundaries
-
-The planned academic MVP includes a reproducible offline analysis, synthetic patient and clinician workflows, a demonstrable long-term monitor, an acute-event research pipeline conditional on data, curated coping-plan UI, mock contact and clinician notifications, and a fictional/curated local activity catalog. Real device access, conversational AI, verified live resources and any real clinical pilot are separate gated milestones. No clinical deployment, automatic medication decisions, diagnosis, suicide prediction, unattended emergency dispatch or guaranteed real-time coverage.
-
-## Documentation
-
-- [Project definition and hypotheses](docs/01-project-definition.md)
-- [Literature review](docs/02-literature-review.md)
-- [Competitor review](docs/03-competitors-review.md)
-- [Engineering analysis](docs/04-project-analysis.md)
-- [Evidence and alternatives](docs/05-evidence-and-alternatives.md)
-- [Testable requirements](docs/06-requirements.md)
-- [Detailed design](docs/07-detailed-design.md)
-- [Data audit and evaluation](docs/08-data-and-evaluation.md)
-- [Privacy and clinical safety](docs/09-privacy-and-clinical-safety.md)
-- [Roadmap](docs/10-roadmap.md)
-- [Patient support and local recovery resources](docs/11-patient-support.md)
-- [Prototype walkthrough](docs/prototype/README.md) · [Business planning](docs/business-plan/README.md) · [Meeting log](docs/meetings/README.md)
-
-No personal health records, raw sensor files or location traces are stored in Git. This is a research prototype, not an approved clinical device. Supervisor, academic requirements and deadlines remain to be confirmed.
+Content references include [VA PTSD Coach grounding](https://www.ptsd.va.gov/apps/ptsdcoachonline/tools/be-in-the-moment/pages/page-2.html), [VA PTSD Coach](https://www.ptsd.va.gov/appvid/mobile/ptsdcoach_app.asp) and [NHS emergency symptoms](https://www.nhs.uk/conditions/heart-attack/). These sources have not reviewed or endorsed this demo.
