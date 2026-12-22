@@ -71,7 +71,7 @@ Reference observed daily activity: 7,500 steps. New valid days: 2,200, 1,850 and
 | AT12 summary reproducibility | source dates, numbers and model version match observations |
 
 ## Implementation order
-Schema and fixtures → authorization → import and baseline → observation and review service → dashboard and summary → concurrency/access tests → optional device connector. All tests are planned, not passing results.
+Schema and fixtures → authorization → import and baseline → observation and review service → dashboard and summary → concurrency/access tests → optional device connector. The [offline demo](prototype/README.md) implements a subset in memory. Server APIs, access controls and concurrency tests remain planned.
 
 ## Acute cue and support workflow
 ```mermaid

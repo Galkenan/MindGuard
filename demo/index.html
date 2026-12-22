@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>MindGuard • Personal companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong dir="ltr" class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#15594e" rx="12"/><path d="M8 23V14Q8 8 13 13L18 20L23 13Q28 8 28 14V23M14 24Q18 29 22 24" stroke="#f8ecd1" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>MindGuard</strong>
+    <nav aria-label="Main" id="nav"></nav>
+    <button class="primary" id="help" data-action="support">Get support</button>
+  </div></header>
+  <main class="wrap" id="page" tabindex="-1"></main>
+  <footer class="wrap">Demo only · Fictional data · No live monitoring or emergency response · Reload to reset</footer>
+  <dialog aria-labelledby="title" id="dialog"></dialog>
+  <noscript>This demo requires JavaScript. In an emergency, contact local emergency services.</noscript>
+</body>
+</html>

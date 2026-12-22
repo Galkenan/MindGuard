@@ -1,6 +1,6 @@
 # Testable MVP requirements
 
-Draft v0.2. All acceptance tests operate on synthetic or permitted de-identified data; none have been implemented or run.
+Draft v0.2. All acceptance tests operate on synthetic or permitted de-identified data; a subset has [synthetic model and interaction tests](prototype/README.md). Backend, clinical and browser acceptance remain open.
 
 | ID | Priority | Requirement | Acceptance check |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Draft v0.2. All acceptance tests operate on synthetic or permitted de-identified
 - Q3: all role/assignment/consent negative tests pass.
 - Q4: every generated review item links to observation or explicit request and records timestamps and model version where relevant.
 - Q5: report alert rate, coverage/abstention and detection metrics; thresholds locked before test. Statistical improvement is a hypothesis, not a delivery requirement.
-- Q6: accessible responsive demo; keyboard navigation, contrast and clear text; language choice pending.
+- Q6: accessible responsive demo; keyboard navigation, contrast and clear text; English, left-to-right.
 
 ## Exclusions
 No actual medication dispensing, verification of ingestion, patient diagnosis, emergency detection guarantees, real-person notification, crisis classification, clinical deployment, raw location or message logs. No patient data in Git.
