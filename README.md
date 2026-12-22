@@ -2,7 +2,7 @@
 
 ### Personalized PTSD Monitoring, Early Detection and Patient Support System
 
-[Download the 52-second MVP demo](docs/prototype/MindGuard-MVP-v2.mp4) · English audio with Hebrew subtitles
+[Download the 52-second MVP demo](docs/prototype/MindGuard-MVP-v2.mp4) · English audio, captions and on-screen controls
 
 In this simulated scenario, a rise in heart rate prompts MindGuard to check in with Dan. He describes what he’s feeling and chooses to try a grounding exercise.
 
