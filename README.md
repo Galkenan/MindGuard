@@ -2,6 +2,10 @@
 
 ### Personalized PTSD Monitoring, Early Detection and Patient Support System
 
+[Application and setup](https://github.com/Galkenan/MindGuard/tree/development#readme) · [Project documents](#documentation) · [Branch guide](CONTRIBUTING.md)
+
+This is the `main` branch for project planning, research and demo videos. The [`development` branch](https://github.com/Galkenan/MindGuard/tree/development) contains the offline app and its tests.
+
 ## Demo videos
 
 Both videos use English audio and captions. They follow Dan through two fictional scenarios with simulated data.
@@ -109,6 +113,6 @@ The planned academic MVP includes a reproducible offline analysis, synthetic pat
 - [Privacy and clinical safety](docs/09-privacy-and-clinical-safety.md)
 - [Roadmap](docs/10-roadmap.md)
 - [Patient support and local recovery resources](docs/11-patient-support.md)
-- [Prototype plan](docs/prototype/README.md) · [Business planning](docs/business-plan/README.md) · [Meeting log](docs/meetings/README.md)
+- [Prototype scope and demo logic](docs/prototype/README.md) · [Business planning](docs/business-plan/README.md) · [Meeting log](docs/meetings/README.md)
 
 No personal health records, raw sensor files or location traces are stored in Git. This is a research prototype, not an approved clinical device. Supervisor, academic requirements and deadlines remain to be confirmed.

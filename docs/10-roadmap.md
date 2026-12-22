@@ -14,6 +14,8 @@ Draft v0.3. No dates or course requirements confirmed.
 | M7 Evaluation | Held-out metrics, error analysis, ablations, missingness, simulated UX usability |
 | M8 Submission | Report, slides, reproducible scripts and demo; clinical claims limited to evidence |
 
+The [English offline prototype](prototype/README.md) demonstrates parts of M2–M6 with synthetic inputs. Follow the [application walkthrough](https://github.com/Galkenan/MindGuard/tree/development#five-minute-walkthrough) to try the patient and psychiatrist views.
+
 ## Next research decisions
 
 - Confirm cohort eligibility and obtain repeated PTSD symptom and functional assessments for the same participants.
